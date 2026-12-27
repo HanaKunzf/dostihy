@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Živý provoz PID</title>
+<meta name="claude:search" content="Živá mapa všech vozů pražské integrované dopravy: tramvaje, metro, autobusy, trolejbusy, vlaky, přívozy i služební jízdy s miniaturami. Najetím nebo ťuknutím na vůz se ukáže vše, co o něm data říkají. Live transit map.">
+<meta name="theme-color" content="#1b2a5e"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--land:light-dark(#f3f1ef,#1d1724);--park:light-dark(#cfe6b0,#20382a);--road:light-dark(#fff,#322a3d);--net:light-dark(#dfa9ab,#7a4a55);--wat:light-dark(#9bdbec,#22305e);--ink:light-dark(#201418,#f7eef0);--bg:light-dark(#fff,#241b2c);--dim:light-dark(#65565b,#bdaab2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;background:var(--land);color:var(--ink);font:16px/1.4 'Nunito Sans',system-ui,sans-serif;overflow:hidden}
+header{background:#1b2a5e;color:#fff;border-bottom:4px solid #201418;padding:8px 14px;display:flex;gap:10px;align-items:center;z-index:3}header img{width:42px;height:42px;flex:none}h1{font:800 clamp(20px,5vw,30px)/1 'Baloo 2',sans-serif;margin:0;flex:1}h1 small{display:block;font:14px/1.3 'Nunito Sans',sans-serif}
+a.bk,button{font:800 16px/1 'Baloo 2','Nunito Sans',sans-serif;border:3px solid #201418;border-radius:12px;background:#fff;color:#201418;min-height:44px;padding:4px 13px;cursor:pointer;box-shadow:0 3px 0 #201418;text-decoration:none;white-space:nowrap}a.bk{display:grid;place-items:center;background:#ffd400}button:active{transform:translateY(3px);box-shadow:0 0 0}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ff8a00;outline-offset:2px}
+#fl{display:flex;gap:8px;overflow-x:auto;padding:8px 14px 9px;background:var(--bg);border-bottom:3px solid #201418;z-index:2;flex:none}#fl button{flex:none;display:flex;align-items:center;gap:7px;opacity:.5}#fl button[aria-pressed=true]{opacity:1;background:#ffd400}#fl svg,#fl img{width:46px;height:22px;object-fit:contain}
+#q{font:16px 'Nunito Sans',sans-serif;border:3px solid #201418;border-radius:12px;min-height:44px;width:150px;flex:none;padding:0 12px;background:#fff;color:#201418}
+#m{position:relative;flex:1}#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#z{position:absolute;right:12px;top:12px;display:grid;gap:8px}#z button{width:48px;padding:0;font-size:22px}
+#msg{position:absolute;left:12px;right:74px;top:12px;pointer-events:none}#msg:not(:empty){background:#fff;color:#201418;border:3px solid #201418;border-radius:12px;padding:8px 12px;font-weight:700;max-width:520px}
+#d{position:absolute;left:12px;bottom:12px;width:min(390px,calc(100% - 24px));max-height:min(66%,620px);overflow:auto;background:var(--bg);border:4px solid #201418;border-radius:16px;box-shadow:0 6px 0 #201418;padding:12px 14px}#d[hidden]{display:none}
+#d .hd{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:10px;align-items:center}#d .hd img{width:104px}#d h2{font:800 21px/1.1 'Baloo 2',sans-serif;margin:0}#d .hd span{font-size:14px;color:var(--dim)}#d .big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}#d .big div{background:var(--land);border-radius:10px;padding:6px 8px;font-size:13px;line-height:1.2;color:var(--dim)}#d .big b{display:block;font:800 19px/1.2 'Baloo 2',sans-serif;color:var(--ink)}
+#d dl{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.200fr);gap:4px 10px;margin:0;font-size:14px}#d dt{color:var(--dim)}#d dd{margin:0;font-weight:700;overflow-wrap:anywhere}#dx{width:44px;padding:0}
+#at{position:absolute;right:0;bottom:0;font-size:13px;background:var(--bg);padding:2px 8px;border-radius:8px 0 0;pointer-events:auto;z-index:0;opacity:.9}#at a{color:inherit}
+@media(max-width:600px){#at{position:static;border-radius:0;flex:none}#d{max-height:58%}#msg{right:72px}.bk span{display:none}}
+</style></head><body>
+<header><img src="logo.svg" alt=""><h1>Živý provoz PID<small id="sub">Načítám vozy</small></h1><a class="bk" href="./">Na dostihy</a></header>
+<div id="fl"></div><div id="m"><canvas id="cv" role="img" aria-label="Mapa všech vozů pražské integrované dopravy"></canvas><div id="msg" role="status"></div><div id="z"><button id="zi" aria-label="Přiblížit">+</button><button id="zo" aria-label="Oddálit">−</button><button id="zc" aria-label="Zpět na Prahu" style="font-size:14px">Praha</button></div><div id="d" hidden></div></div>
+<div id="at">Data <a href="https://pid.cz/o-systemu/opendata/">PID / ROPID</a> a Golemio, CC BY 4.0. Podklad © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, ODbL.</div>
+<script src="data.js?v=10"></script><script src="provoz-data.js?v=10"></script><script src="provoz.js?v=10"></script></body></html>
