@@ -133,7 +133,7 @@ async function tick(){if(st!=='run'||busy)return;const me=run_;busy=true;let f=n
   c.g=g;c.m=mk(i)});
  if(T>=LEN&&f)return finish();lanes();dials();comment();bubbles();json();Z.state('run',T>=LEN-60);if(auto)fit();next()}
 function voidRace(m){fresh(m)}
-function finish(){st='end';Z.state('end');const had={...P.b};const e=L.map((_,i)=>lp(i).delay.actual),dnf=L.map((_,i)=>age(i)>200),r=rank(M,base,e,dnf),w=r[0].i,pl=r.findIndex(x=>x.i===sel)+1,back=dnf[sel],o=od[sel][kind],ok=!back&&(kind==='win'?pl===1:pl<=3),gain=back?0:ok?r0(stake*(o.k-1)):-stake;
+function finish(){st='end';window.mer&&mer('dojezd');Z.state('end');const had={...P.b};const e=L.map((_,i)=>lp(i).delay.actual),dnf=L.map((_,i)=>age(i)>200),r=rank(M,base,e,dnf),w=r[0].i,pl=r.findIndex(x=>x.i===sel)+1,back=dnf[sel],o=od[sel][kind],ok=!back&&(kind==='win'?pl===1:pl<=3),gain=back?0:ok?r0(stake*(o.k-1)):-stake;
  if(!back){P.pts+=gain;P.bets.push({q:kind==='win'?1/6:.5,p:o.p,h:ok?1:0});if(ok){P.row++;P.bad=0}else{P.row=0;P.bad++}
   if(P.row>=3)P.b.v=1;if(P.bad>=5)P.b.p=1;if(cur[sel].g<=-60)P.b.y=1;if(ok&&o.k>=8)P.b.o=1;if(pl===1&&ok&&r[0].m-r[1].m<=1)P.b.f=1;if(ok&&src==='live')P.b.z=1;P.b.j=1;if(P.bets.length>=10)P.b.s=1}
  SRC[src].done();save();res={r,ok,gain,back,pl,neu:Object.keys(P.b).filter(k=>P.b[k]&&!had[k]&&BD[k])};Z.fx(ok?'win':'lose');talk=[];
@@ -259,7 +259,7 @@ $('ctl').addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(b.id==='go'){if(stake>P.pts)stake=P.pts>=50?50:10;const me=run_;st='load';ctl();let f;
   try{f=await SRC[src].start()}catch(x){if(me===run_)fresh(why[x]||why.golemio);return}if(me!==run_)return;
   if(f.some(x=>(SRC[src].now()-Date.parse(pos(x).origin_timestamp))/1000>150))return fresh('Některá tramvaj mezitím skončila. Máme novou startovní listinu.');
-  prev=feed=f;base=L.map((_,i)=>lp(i).delay.actual);t0=Date.now();T=0;fail=0;st='run';trail=L.map((_,i)=>[[...xy(...f[i].geometry.coordinates),true]]);
+  prev=feed=f;base=L.map((_,i)=>lp(i).delay.actual);t0=Date.now();T=0;fail=0;st='run';window.mer&&mer('zavod-'+src);trail=L.map((_,i)=>[[...xy(...f[i].geometry.coordinates),true]]);
   if(side.r)drawer('r',false);kom('start');Z.state('run');Z.fx('start');hold=performance.now()+2500;direct++;{const x=freshest(pool(sel,'fav'));setTimeout(()=>turn(sel,x.t,[x.key]),900)}if(src==='live')awake();paint();next();top_();return}
  lanes();ctl()});
 /* živý závod trvá 10 minut, displej mezitím nemá zhasnout */
