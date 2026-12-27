@@ -136,6 +136,12 @@ summary{cursor:pointer;font-weight:700;min-height:44px;padding-top:10px}
 <style>#bon{background:#1b2a5e;color:#fff;padding-block:22px}#bon .w{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}#bon h2{font-size:26px}#bon a{justify-self:start;background:var(--yel);color:#201418;font:800 18px/1.2 'Baloo 2',sans-serif;padding:13px 18px 10px;border-radius:12px;text-decoration:none}#bon p{margin:0}</style>
 <section id="bon"><div class="w"><h2>Bonus pro dopravní nadšence</h2><p>Všechny vozy pražské MHD živě na jedné mapě: tramvaje, metro, autobusy, trolejbusy, vlaky, přívozy i služební jízdy. Najeď na vůz a dozvíš se o něm všechno, co data prozradí.</p><a href="provoz.html" target="_blank">Otevřít mapu všech vozů</a></div></section>
 <section class="w src"><div class="ft"><button data-rules>Pravidla, skóre a kurzy</button><button id="api">Co právě poslalo API</button></div></section></main>
+<footer id="pat"><div class="w"><img src="logo.svg" alt="" width="56" height="56"><div>
+<p><b>Tramvajové dostihy</b></p>
+<p>Hra je úplně zdarma pro nekomerční použití. Hlavně má ukázat, jak se právě teď pohybuje <a href="provoz.html" target="_blank">MHD v Praze</a>. Závody a sázky o body jsou jen pro zábavu.</p>
+<p>Za hrou stojí Hana Kunzfeldová, <a href="https://webdesignlab.cz" target="_blank" rel="noopener">webdesignlab.cz</a>.</p>
+<p class="ma">Neoficiální projekt, nepatří Dopravnímu podniku, ROPIDu ani Golemiu. Data: <a href="https://pid.cz/o-systemu/opendata/" target="_blank" rel="noopener">PID / ROPID</a> a Golemio, CC BY 4.0. Mapa: © přispěvatelé <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, ODbL. Hlasy: <a href="https://elevenlabs.io" target="_blank" rel="noopener">elevenlabs.io</a>.</p>
+</div></div></footer>
 <dialog id="rul" aria-labelledby="rh"><div><button id="rx" aria-label="Zavřít">✕</button><h2 id="rh">Pravidla, skóre a kurzy</h2>
 <h3>Jak se hraje</h3><ol><li>Vyber jednu ze šesti tramvají na závodišti nebo ve startovní listině pod mapou a vsaď 10, 50 nebo 100 bodů.</li><li>Tipni si, že vyhraje, nebo že dojede do třetího místa.</li><li>Po 10 minutách provozu vyhrává tramvaj s nejvyšší známkou. Nezáleží na rychlosti ani ujeté dálce, jen na tom, jak si vedla se zpožděním.</li></ol>
 <h3>Jak vzniká známka</h3><ul><li>Spočítá se, kolik sekund zpoždění tramvaj od startu stáhla nebo nabrala.</li><li>Výsledek se porovná s jízdami, které startovaly s podobným zpožděním. Čím podobnější zpoždění, tím víc jízda váží.</li><li>Známka říká, kolik procent z nich tramvaj překonala: 50 je průměr, 90 skvělá jízda.</li><li>Při stejné známce vyhrává ta, která stáhla víc sekund.</li><li>Pořadí během závodu je odhad: počítá, že zbytek trati pojede obvyklým tempem.</li></ul><p>Proč ne prostě stažené sekundy? Tramvaj s velkým zpožděním má co stahovat, včasná skoro nic. Vyhrávaly by pořád ty nejopožděnější.</p>
@@ -151,9 +157,9 @@ summary{cursor:pointer;font-weight:700;min-height:44px;padding-top:10px}
 <li><b>Vymyšlené v simulaci:</b> samotné jízdy, zdržení, povahy linek, čísla vozů a historie 300 závodů.</li>
 <li><b>Živá Praha:</b> skutečné tramvaje. Laťka se učí ze všech tramvají na šesti linkách, takže po prvním závodě je jen hrubá.</li></ul></details></div></dialog>
 
-<link rel="stylesheet" href="game.css?v=10">
-<script src="data.js?v=10"></script><script>LD(45,"Kreslíme Prahu")</script>
-<script src="core.js?v=10"></script>
-<script src="hlasky.js?v=10"></script>
-<script src="extra.js?v=10"></script><script>LD(70,"Mažeme koleje")</script>
-<script src="app.js?v=10"></script></body></html>
+<link rel="stylesheet" href="game.css?v=11">
+<script src="data.js?v=11"></script><script>LD(45,"Kreslíme Prahu")</script>
+<script src="core.js?v=11"></script>
+<script src="hlasky.js?v=11"></script>
+<script src="extra.js?v=11"></script><script>LD(70,"Mažeme koleje")</script>
+<script src="app.js?v=11"></script></body></html>

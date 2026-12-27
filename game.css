@@ -107,3 +107,9 @@ button[aria-pressed=true]{background:var(--yel)}.go{background:linear-gradient(#
 @media(max-width:359px){#hd{gap:5px}h1{font-size:15px}#ziv{padding:0 6px;font-size:14px}#pts{padding-inline:4px}#pts i{width:15px;font-size:19px}}
 @media(max-width:379px){h1{font-size:15px}}@media(max-width:359px){h1{font-size:13px}}
 @media(min-width:480px) and (max-width:899px){h1{font-size:24px}}
+
+/* patička */
+#pat{background:#1b2a5e;color:#fff;border-top:4px solid #201418;padding-block:26px 34px}#pat .w{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;align-items:start}
+#pat p{margin:0 0 10px;font-size:16px;line-height:1.5;max-width:70ch}#pat b{font:800 20px/1.25 'Baloo 2',sans-serif}#pat .ma{font-size:14px;color:#ccd5f3;margin:0}#pat a{color:#ffd400;text-underline-offset:3px}#pat a:focus-visible{outline:3px solid #ffd400;outline-offset:3px}
+@media(max-width:479px){#pat .w{grid-template-columns:minmax(0,1fr);gap:10px}}
+#pat b{font-size:24px}
